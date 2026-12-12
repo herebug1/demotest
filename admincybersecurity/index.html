@@ -1,28 +1,886 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d15"><meta name="robots" content="noindex, nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>PHANTOM | Android Lab — Simulation</title>
-<style>
-:root{--bg:#080d15;--panel:#101824;--line:#243145;--text:#e7eef7;--muted:#8798ad;--green:#46e9a7;--cyan:#63c9fc;--red:#ff637e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}[hidden]{display:none!important}body:before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 85% 0%,#143a3845,transparent 45%),linear-gradient(#ffffff03 1px,transparent 1px),linear-gradient(90deg,#ffffff03 1px,transparent 1px);background-size:auto,32px 32px,32px 32px;z-index:-1}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.muted{color:var(--muted)}.green{color:var(--green)}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:3px;font-size:20px}.logo{display:grid;place-items:center;width:42px;height:42px;border:1px solid #46e9a777;background:#46e9a712;border-radius:11px;color:var(--green);font-size:25px}.tag{display:inline-flex;gap:6px;align-items:center;font:11px ui-monospace,monospace;color:var(--green);border:1px solid #46e9a744;padding:6px 9px;border-radius:5px;background:#46e9a70a;letter-spacing:.5px}.dot{height:7px;width:7px;display:inline-block;border-radius:100%;background:currentColor;box-shadow:0 0 10px currentColor}.login{min-height:100vh;display:grid;place-items:center;padding:24px}.loginbox{width:min(100%,420px);padding:35px;background:#101824f5;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 100px #0008}.loginbox h1{font-size:29px;margin:32px 0 4px;letter-spacing:-1px}.loginbox label{display:block;color:var(--muted);font-size:12px;margin:20px 0 7px}.field{width:100%;background:#080e17;border:1px solid var(--line);border-radius:8px;padding:13px;color:var(--text)}.primary{width:100%;background:var(--green);color:#07170f;border:0;padding:13px;border-radius:8px;font-weight:800;margin-top:22px}.primary:hover{background:#8af6c9}.notice{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin:22px 0 0}.error{color:var(--red);min-height:21px;margin-top:10px;font-size:12px}.layout{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}.side{background:#0c121c;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.side .brand{font-size:16px;letter-spacing:2px}.side .logo{width:36px;height:36px}.navtitle{font-size:10px;color:#60758a;letter-spacing:2px;margin:32px 10px 10px}.nav{display:flex;align-items:center;gap:12px;color:var(--muted);background:none;border:1px solid transparent;text-align:left;width:100%;padding:11px;border-radius:7px;margin:2px 0}.nav:hover,.nav.active{color:var(--green);background:#46e9a70b;border-color:#46e9a729}.nav svg,.module svg{width:19px;height:19px;flex-shrink:0}.sidefooter{margin-top:auto;color:var(--muted);font-size:11px;padding:12px 4px}.main{padding:26px 32px 40px;max-width:1500px;width:100%;margin:auto;align-self:start}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:19px}.crumb{font-size:12px;color:var(--muted)}.topright{display:flex;gap:12px;align-items:center}.ghost{border:1px solid var(--line);background:#111b28;color:var(--text);padding:8px 12px;border-radius:7px}.ghost:hover{border-color:var(--green)}.hero{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:30px 0 20px}.hero h1{font-size:clamp(25px,4vw,35px);letter-spacing:-1.2px;margin:0}.hero p{margin:5px 0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px}.stat{padding:16px}.stat span{color:var(--muted);font-size:11px;letter-spacing:.7px}.stat strong{display:block;font-size:32px;margin:5px 0 0;font-weight:700}.stat small{color:#6d8198;font-size:10px}.device{display:flex;align-items:center;gap:15px;padding:19px;margin-bottom:25px}.deviceicon{width:48px;height:48px;display:grid;place-items:center;background:#1b2838;border-radius:9px;color:var(--muted);font-size:24px}.device strong{font-size:15px}.device p{margin:3px 0;color:var(--muted);font-size:12px}.device .tag{margin-left:auto;color:var(--muted);border-color:var(--line)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 12px}.sectionhead h2{font-size:17px;margin:0}.search{max-width:230px;width:42%;padding:8px 11px}.group{margin:20px 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.6px;font-size:10px}.modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px}.module{display:flex;align-items:center;gap:10px;text-align:left;min-height:74px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--text);transition:transform .15s,border-color .15s,background .15s}.module:hover{transform:translateY(-2px);border-color:#46e9a77a;background:#13232b}.modicon{display:grid;place-items:center;width:35px;height:35px;border-radius:8px;background:#46e9a710;color:var(--green);flex-shrink:0}.module strong{display:block;font-size:12px}.module small{font-size:10px;color:var(--muted)}.module .arrow{margin-left:auto;color:#53677d}.logs{padding:17px;margin-top:28px}.logline{display:flex;gap:12px;font-size:11px;color:var(--muted);padding:8px 0;border-top:1px solid #24314588;overflow-wrap:anywhere}.logline time{color:var(--cyan);flex-shrink:0}.footer{text-align:center;font-size:10px;color:#64778e;margin-top:24px;letter-spacing:1px}dialog{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:28px;width:min(400px,calc(100% - 32px));box-shadow:0 25px 90px #0009;text-align:center}dialog::backdrop{background:#03070cbb;backdrop-filter:blur(5px)}.alerticon{width:60px;height:60px;margin:0 auto 12px;border-radius:16px;background:#ff637e12;color:var(--red);display:grid;place-items:center;font-size:30px}dialog h2{font-size:22px;margin:9px 0}dialog p{color:var(--muted);margin:8px 0 20px}dialog .ghost{width:100%}.mobilebrand{display:none}@media(max-width:820px){.layout{grid-template-columns:1fr}.side{position:static;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.side .brand,.side .navtitle,.sidefooter{display:none}.side nav{display:flex;gap:5px;overflow:auto}.nav{white-space:nowrap;width:auto;padding:8px 10px;font-size:12px}.nav svg{width:15px}.main{padding:18px 15px}.mobilebrand{display:block;color:var(--green);font-weight:800;letter-spacing:1px}.stats{grid-template-columns:repeat(2,1fr)}.hero{margin-top:20px}.top .crumb{display:none}}@media(max-width:420px){.modules{grid-template-columns:repeat(2,minmax(0,1fr))}.module{padding:8px;gap:7px}.modicon{width:29px;height:29px}.module strong{font-size:11px}.module .arrow{display:none}.hero .tag{display:none}.topright .tag{font-size:9px}.device{padding:12px}.device .tag{font-size:9px}.loginbox{padding:25px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="PHANTOM device management workspace.">
+  <meta name="robots" content="noindex, nofollow">
 
-.sim-banner{display:flex;align-items:center;gap:10px;background:#17261f;border:1px solid #46e9a749;padding:11px 14px;border-radius:9px;color:#b0e6c8;font-size:12px;margin-top:18px;overflow-wrap:anywhere}.sample{padding:20px;margin:0 0 24px}.sample-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.sample-head .deviceicon{color:var(--green);background:#46e9a712;flex-shrink:0}.sample-head h2{margin:0;font-size:18px}.sample-head p{margin:3px 0;color:var(--muted);font-size:12px}.sample-head .tag{margin-left:auto;color:#f4c77a;border-color:#f4c77a55;background:#f4c77a0b}.sample-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}.sample-field{background:#0b121d;border:1px solid var(--line);border-radius:8px;padding:11px;min-width:0;overflow-wrap:anywhere}.sample-field span{display:block;color:var(--muted);font-size:11px}.sample-field strong{display:block;font-size:14px;margin-top:4px}.sample-note{font-size:11px;color:var(--muted);margin:15px 0 0}.module>span:nth-child(2){min-width:0;overflow-wrap:anywhere}.topright{flex-wrap:wrap;justify-content:flex-end}.side nav{scrollbar-width:thin}.main{min-width:0}.nav,.ghost,.module{touch-action:manipulation}.login{min-height:100dvh}.field{font-size:16px}.search{font-size:14px}@media(max-width:820px){.sample-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sample{padding:14px}.topright .ghost{min-height:40px}.side nav{padding-bottom:4px}.side nav .nav{min-height:44px}.side{min-width:0}.topright .tag{white-space:nowrap}.hero{align-items:flex-start}.search{font-size:16px}}@media(max-width:360px){.modules{grid-template-columns:1fr}.sample-head .tag{margin-left:0}.topright{gap:5px}.topright .tag{display:none}.stat{padding:12px}.sample-field strong{font-size:12px}}
-</style></head><body>
-<section id="login" class="login"><div class="loginbox"><div class="brand"><span class="logo">◈</span> PHANTOM<span class="green">.</span></div><div style="margin-top:18px" class="tag"><span class="dot"></span> SIMULATION LAB / 01</div><h1>Operator sign in</h1><p class="muted">Enter your demo credentials to access the training console.</p><form id="loginForm"><label for="username">USERNAME</label><input class="field mono" id="username" autocomplete="off" spellcheck="false" required placeholder="Operator ID"><label for="password">PASSWORD</label><input class="field" id="password" type="password" autocomplete="off" required placeholder="••••••••••"><button class="primary" type="submit">Access dashboard →</button><div id="error" class="error" role="alert"></div></form><p class="notice">Educational UI simulation. No real authentication, device access, or data collection.</p></div></section>
-<section id="app" class="layout" hidden><aside class="side"><div class="brand"><span class="logo">◈</span> PHANTOM<span class="green">.</span></div><div class="navtitle">WORKSPACE</div><nav id="nav"></nav><div class="sidefooter mono"><span class="green">●</span> LOCAL SIMULATION<br>NO NETWORK CONNECTIONS<br>BUILD 1.1 / TRAINING</div></aside><main class="main"><header class="top"><div class="mobilebrand">◈ PHANTOM</div><div class="crumb mono">WORKSPACE / ANDROID LAB</div><div class="topright"><span class="tag"><span class="dot"></span> DEMO MODE</span><button class="ghost" id="logout">Sign out</button></div></header><div class="sim-banner"><span class="dot"></span><strong>TRAINING SIMULATION</strong> — No real devices or personal data. All example values are fictional.</div><div class="hero"><div><h1 id="pageTitle">Command center</h1><p>Android device interface · UI simulation only</p></div><span class="tag">OFFLINE SANDBOX</span></div><div class="stats"><div class="stat"><span>CONNECTED DEVICES</span><strong class="green">00</strong><small>No active sessions</small></div><div class="stat"><span>OFFLINE DEVICES</span><strong>00</strong><small>No real registered devices</small></div><div class="stat"><span>ACTIVE TASKS</span><strong>00</strong><small>Nothing running</small></div><div class="stat"><span>DATA RECEIVED</span><strong>0 B</strong><small>Local demo only</small></div></div><div class="panel device"><div class="deviceicon">▯</div><div><strong>No devices connected</strong><p>All modules are visual placeholders.</p></div><span class="tag"><span class="dot"></span> OFFLINE</span></div><section class="panel sample" aria-label="Fictional Android device example"><div class="sample-head"><div class="deviceicon" aria-hidden="true">▯</div><div><h2>Samsung Galaxy A54 5G</h2><p class="mono">LAB-ANDROID-001 · Example device profile</p></div><span class="tag"><span class="dot"></span> FICTIONAL / NOT REAL</span></div><div class="sample-grid"><div class="sample-field"><span>Operating system</span><strong>Android 14</strong></div><div class="sample-field"><span>Memory</span><strong>8 GB RAM</strong></div><div class="sample-field"><span>Storage</span><strong>128 GB</strong></div><div class="sample-field"><span>Battery (sample)</span><strong>72%</strong></div><div class="sample-field"><span>Device status</span><strong>Offline</strong></div><div class="sample-field"><span>Connection</span><strong>Not connected</strong></div><div class="sample-field"><span>Last seen</span><strong>Never</strong></div><div class="sample-field"><span>GPS status</span><strong>Unavailable</strong></div></div><p class="sample-note">The model name refers to a real Android product, but this device profile and all displayed values are invented for training. No device has been detected, accessed, or connected.</p></section><div class="sectionhead"><h2>Operation modules</h2><input id="search" class="field search" placeholder="Search modules…" aria-label="Search modules"></div><div id="moduleArea"></div><div class="panel logs"><div class="sectionhead" style="margin:0 0 12px"><h2>Local activity</h2><button class="ghost" id="clearLogs">Clear</button></div><div id="logs" class="mono" aria-live="polite"></div></div><div class="footer mono">PHANTOM / EDUCATIONAL MOCKUP / ALL FEATURES NONFUNCTIONAL</div></main></section>
-<dialog id="modal"><div class="alerticon">!</div><span class="tag" style="color:var(--muted);border-color:var(--line)">SIMULATION ONLY</span><h2>No devices connected</h2><p id="modalText"></p><button class="ghost" id="closeModal" autofocus>Close</button></dialog>
-<script>
-'use strict';
-// This is only a local UI mockup. No fetch, network, device APIs or storage.
-const icons={overview:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',device:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 18h4"/>',message:'<path d="M21 11a8 8 0 0 1-8 8H5l-3 3V11a9 9 0 0 1 19 0Z"/>',location:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',file:'<path d="M3 7h7l2 2h9v11H3z"/>',media:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="4"/>',security:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/>',system:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>'};
-const svg=(k)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]||icons.system}</svg>`;
-const groups=[{name:'Device control',icon:'device',items:['Remote device control','Live screen view','Screen capture','Device status','Screen lock','Device notifications','Remote command console','App control']},{name:'Communications',icon:'message',items:['WhatsApp viewer','Call history','SMS messages','Contact list','Telegram viewer','Messenger viewer','Email viewer','Notification history']},{name:'Location & sensors',icon:'location',items:['Live GPS location','Location history','Network information','Wi-Fi information','Sensor overview']},{name:'Files & applications',icon:'file',items:['File manager','Gallery viewer','Documents','Downloads','Installed applications','Browser history','Clipboard viewer','File transfer']},{name:'Camera & audio',icon:'media',items:['Front camera','Rear camera','Microphone monitor','Audio recordings','Screen recording']},{name:'Security & credentials',icon:'security',items:['Device password retrieval','Saved passwords','App credentials','Account overview','Keylogger viewer','Lock screen information']},{name:'System information',icon:'system',items:['Android version','Device model','Battery status','Storage information','SIM information','Permissions overview','System logs','Process viewer']}];
-const $=id=>document.getElementById(id);let current='All modules';let events=[];
-function addLog(msg){events.unshift({time:new Date().toLocaleTimeString('en-GB',{hour12:false}),msg});events=events.slice(0,20);renderLogs()}
-function renderLogs(){$('logs').replaceChildren();for(const e of events){const line=document.createElement('div');line.className='logline';const t=document.createElement('time');t.textContent=e.time;const s=document.createElement('span');s.textContent=e.msg;line.append(t,s);$('logs').append(line)}}
-function selectGroup(name){current=name;$('pageTitle').textContent=name==='All modules'?'Command center':name;$('search').value='';for(const btn of $('nav').children)btn.classList.toggle('active',btn.dataset.group===name);renderModules()}
-for(const g of [{name:'All modules',icon:'overview'},...groups]){const b=document.createElement('button');b.className='nav';b.dataset.group=g.name;b.innerHTML=svg(g.icon);const s=document.createElement('span');s.textContent=g.name==='All modules'?'Overview':g.name;b.append(s);b.onclick=()=>selectGroup(g.name);$('nav').append(b)}
-function openModule(name){$('modalText').textContent=name+' is unavailable. This training interface does not connect to real devices.';addLog('[DEMO] '+name+' — No devices connected');$('modal').showModal()}
-function renderModules(){const area=$('moduleArea');area.replaceChildren();const q=$('search').value.trim().toLowerCase();let count=0;for(const g of groups){if(current!=='All modules'&&current!==g.name)continue;const matching=g.items.filter(x=>x.toLowerCase().includes(q));if(!matching.length)continue;count+=matching.length;const h=document.createElement('div');h.className='group mono';h.textContent=g.name+' / '+String(matching.length).padStart(2,'0');area.append(h);const grid=document.createElement('div');grid.className='modules';for(const name of matching){const b=document.createElement('button');b.className='module';b.innerHTML='<span class="modicon">'+svg(g.icon)+'</span><span><strong></strong><small>Unavailable · Demo</small></span><span class="arrow">›</span>';b.querySelector('strong').textContent=name;b.onclick=()=>openModule(name);grid.append(b)}area.append(grid)}if(!count){const p=document.createElement('p');p.className='muted';p.textContent='No matching modules.';area.append(p)}}
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();if($('username').value==='Ehab$$'&&$('password').value==='E123123b'){$('error').textContent='';$('loginForm').reset();$('login').hidden=true;$('app').hidden=false;events=[];addLog('[DEMO] Local dashboard opened');addLog('[DEMO] No devices registered');addLog('[DEMO] Fictional device profile displayed — no connection');selectGroup('All modules')}else{$('error').textContent='Invalid demo username or password.';$('password').value=''}});
-$('search').addEventListener('input',renderModules);$('closeModal').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});$('clearLogs').onclick=()=>{events=[];renderLogs()};$('logout').onclick=()=>{events=[];renderLogs();$('app').hidden=true;$('login').hidden=false;$('username').focus()};
-</script></body></html>
+  <title>PHANTOM — Device Management</title>
+
+  <!-- Social preview: upload your finished 1200×630 image as preview.jpg
+       in this same admincybersecurity folder. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PHANTOM">
+  <meta property="og:title" content="PHANTOM — Device Management">
+  <meta property="og:description" content="Device overview and management workspace.">
+  <meta property="og:url" content="https://www.amazzon.christmas/admincybersecurity/">
+  <meta property="og:image" content="https://www.amazzon.christmas/admincybersecurity/preview.jpg">
+  <meta property="og:image:secure_url" content="https://www.amazzon.christmas/admincybersecurity/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PHANTOM — Device Management">
+  <meta name="twitter:description" content="Device overview and management workspace.">
+  <meta name="twitter:image" content="https://www.amazzon.christmas/admincybersecurity/preview.jpg">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1118;
+      --surface: #111a24;
+      --surface-2: #151f2b;
+      --surface-3: #0e161f;
+      --line: #263443;
+      --text: #edf3f8;
+      --muted: #8c9aaa;
+      --muted-2: #647487;
+      --accent: #64d6a6;
+      --accent-soft: rgba(100,214,166,.11);
+      --blue: #82b8e8;
+      --danger: #ed8290;
+      --shadow: 0 24px 70px rgba(0,0,0,.34);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 500px at 95% -10%, rgba(56,112,104,.13), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+
+    /* Sign in */
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .login-card {
+      width: min(100%, 410px);
+      padding: 34px;
+      background: rgba(17,26,36,.96);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 19px;
+      font-weight: 780;
+      letter-spacing: 2.2px;
+    }
+    .brand-mark {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(100,214,166,.4);
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 22px;
+    }
+    .login-card h1 {
+      margin: 34px 0 5px;
+      font-size: 27px;
+      letter-spacing: -.8px;
+      font-weight: 680;
+    }
+    .login-subtitle { margin: 0 0 25px; color: var(--muted); }
+    .field-label {
+      display: block;
+      margin: 17px 0 7px;
+      color: #b7c3ce;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .9px;
+    }
+    .field {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      color: var(--text);
+      background: #0b121a;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+    .field::placeholder { color: #58697a; }
+    .password-wrap { position: relative; }
+    .password-wrap .field { padding-right: 76px; }
+    .show-password {
+      position: absolute;
+      top: 50%;
+      right: 9px;
+      transform: translateY(-50%);
+      padding: 5px 7px;
+      color: var(--muted);
+      border: 0;
+      background: transparent;
+      font-size: 11px;
+    }
+    .primary {
+      width: 100%;
+      min-height: 46px;
+      margin-top: 23px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #092016;
+      font-weight: 750;
+      transition: filter .18s, transform .18s;
+    }
+    .primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .login-error { min-height: 19px; margin-top: 10px; color: var(--danger); font-size: 12px; }
+    .login-foot {
+      margin: 20px 0 0;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+      color: var(--muted-2);
+      font-size: 11px;
+    }
+
+    /* App shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 238px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      padding: 23px 15px 15px;
+      background: rgba(12,19,27,.96);
+      border-right: 1px solid var(--line);
+    }
+    .sidebar .brand { padding: 0 8px 25px; font-size: 16px; }
+    .nav-label {
+      padding: 0 11px;
+      margin: 13px 0 8px;
+      color: var(--muted-2);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .nav-list { display: grid; gap: 4px; }
+    .nav-button {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 11px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      transition: .16s ease;
+    }
+    .nav-button:hover, .nav-button.active {
+      color: var(--text);
+      border-color: rgba(100,214,166,.16);
+      background: var(--accent-soft);
+    }
+    .nav-button.active .nav-icon { color: var(--accent); }
+    .nav-icon { width: 18px; color: #8293a5; flex: 0 0 18px; text-align: center; }
+    .sidebar-bottom {
+      margin-top: auto;
+      padding: 13px 10px 3px;
+      color: var(--muted-2);
+      font-size: 11px;
+      border-top: 1px solid var(--line);
+    }
+    .sidebar-bottom strong { color: #bdc9d4; font-weight: 600; }
+
+    .main { min-width: 0; width: 100%; max-width: 1560px; margin: 0 auto; padding: 25px 32px 42px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding-bottom: 17px;
+      border-bottom: 1px solid var(--line);
+    }
+    .breadcrumb { color: var(--muted); font-size: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .account-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #c3ced8;
+      font-size: 12px;
+    }
+    .avatar {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #243544;
+      color: #cde4d9;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .button-secondary {
+      min-height: 37px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: #c8d2dc;
+    }
+    .button-secondary:hover { border-color: #557364; color: var(--text); }
+    .mobile-brand { display: none; }
+
+    .page-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 28px 0 19px;
+    }
+    .page-heading h1 {
+      margin: 0;
+      font-size: clamp(25px, 3vw, 33px);
+      font-weight: 680;
+      letter-spacing: -1.1px;
+    }
+    .page-heading p { margin: 5px 0 0; color: var(--muted); }
+    .subtle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--danger);
+      box-shadow: 0 0 9px rgba(237,130,144,.35);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+    .stat-card, .panel {
+      background: linear-gradient(145deg, rgba(20,31,43,.98), rgba(15,24,34,.98));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .stat-card { padding: 15px 16px; }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; }
+    .stat-icon { color: #7fae9a; font-size: 16px; }
+    .stat-value { display: block; margin-top: 7px; font-size: 29px; font-weight: 680; letter-spacing: -.7px; }
+    .stat-foot { color: var(--muted-2); font-size: 10px; }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1.55fr) minmax(260px,.85fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .panel { padding: 18px; min-width: 0; }
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+    .panel-heading h2 { margin: 0; font-size: 15px; font-weight: 650; }
+    .panel-heading span { color: var(--muted); font-size: 11px; }
+    .device-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(8,15,22,.42);
+    }
+    .phone-icon {
+      width: 49px;
+      height: 49px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 49px;
+      border-radius: 12px;
+      background: #1a2b32;
+      color: #a8d9c2;
+      font-size: 24px;
+    }
+    .device-info { min-width: 0; }
+    .device-info h3 { margin: 0; font-size: 14px; font-weight: 650; }
+    .device-info p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .device-state {
+      margin-left: auto;
+      padding: 5px 8px;
+      border: 1px solid rgba(237,130,144,.22);
+      border-radius: 6px;
+      color: #e6a0a8;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .device-specs {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .spec {
+      padding: 10px;
+      border: 1px solid rgba(38,52,67,.78);
+      border-radius: 8px;
+      background: rgba(8,15,22,.3);
+      min-width: 0;
+    }
+    .spec span { display: block; color: var(--muted); font-size: 10px; }
+    .spec strong { display: block; margin-top: 4px; font-size: 12px; font-weight: 620; overflow-wrap: anywhere; }
+    .sample-caption { margin: 11px 0 0; color: var(--muted-2); font-size: 10px; }
+
+    .connection-empty {
+      min-height: 182px;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #0c151e;
+      color: #8aa596;
+      font-size: 22px;
+    }
+    .connection-empty h3 { margin: 0; font-size: 14px; font-weight: 630; }
+    .connection-empty p { max-width: 230px; margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+
+    .modules-section { margin-top: 23px; }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-heading h2 { margin: 0; font-size: 17px; font-weight: 650; }
+    .search { width: min(250px, 48%); min-height: 39px; padding: 8px 11px; }
+    .module-group { margin: 17px 0 9px; color: #8d9eae; font-size: 10px; font-weight: 700; letter-spacing: 1.15px; text-transform: uppercase; }
+    .module-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(190px,1fr)); gap: 9px; }
+    .module-button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 65px;
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(17,26,36,.88);
+      color: var(--text);
+      text-align: left;
+      transition: border-color .16s, background .16s, transform .16s;
+    }
+    .module-button:hover { transform: translateY(-1px); border-color: rgba(100,214,166,.48); background: #14222a; }
+    .module-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 15px;
+    }
+    .module-copy { min-width: 0; }
+    .module-copy strong { display: block; font-size: 11px; font-weight: 620; overflow-wrap: anywhere; }
+    .module-copy small { display: block; margin-top: 2px; color: var(--muted-2); font-size: 10px; }
+    .module-arrow { margin-left: auto; color: #637587; }
+
+    .activity-panel { margin-top: 20px; }
+    .activity-list { display: grid; gap: 0; }
+    .activity-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid rgba(38,52,67,.65);
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .activity-row time { flex: 0 0 72px; color: #8fb9a6; }
+    .activity-row span { overflow-wrap: anywhere; }
+    .footer { margin-top: 24px; color: var(--muted-2); text-align: center; font-size: 10px; }
+
+    dialog {
+      width: min(390px, calc(100% - 30px));
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      color: var(--text);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    dialog::backdrop { background: rgba(2,7,11,.76); backdrop-filter: blur(4px); }
+    .dialog-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: rgba(237,130,144,.1);
+      color: var(--danger);
+      font-size: 22px;
+    }
+    dialog h2 { margin: 0; font-size: 19px; }
+    dialog p { margin: 8px 0 19px; color: var(--muted); font-size: 12px; }
+    dialog .button-secondary { width: 100%; }
+
+    @media (max-width: 1000px) {
+      .app-shell { grid-template-columns: 205px minmax(0,1fr); }
+      .main { padding: 22px 21px 35px; }
+      .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .content-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .app-shell { display: block; }
+      .sidebar { position: static; width: 100%; height: auto; padding: 12px 13px 9px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .sidebar .brand { display: none; }
+      .nav-label, .sidebar-bottom { display: none; }
+      .nav-list { display: flex; overflow-x: auto; gap: 5px; padding-bottom: 3px; scrollbar-width: thin; }
+      .nav-button { flex: 0 0 auto; width: auto; min-height: 40px; padding: 8px 10px; white-space: nowrap; font-size: 11px; }
+      .main { padding: 17px 14px 30px; }
+      .mobile-brand { display: block; color: var(--accent); font-size: 15px; font-weight: 780; letter-spacing: 1.5px; }
+      .breadcrumb { display: none; }
+      .page-heading { margin: 21px 0 16px; }
+      .page-heading h1 { font-size: 26px; }
+      .device-specs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .module-button { min-height: 66px; padding: 9px; gap: 8px; }
+      .module-icon { width: 30px; height: 30px; flex-basis: 30px; }
+      .module-copy strong { font-size: 10px; }
+      .module-arrow { display: none; }
+    }
+    @media (max-width: 420px) {
+      .login-card { padding: 25px 21px; }
+      .top-actions { gap: 7px; }
+      .account-chip span:last-child { display: none; }
+      .button-secondary { min-height: 35px; padding: 7px 9px; font-size: 11px; }
+      .stats { gap: 8px; }
+      .stat-card { padding: 12px; }
+      .stat-value { font-size: 25px; }
+      .stat-top { font-size: 10px; }
+      .panel { padding: 13px; }
+      .device-card { align-items: flex-start; flex-wrap: wrap; }
+      .device-state { margin-left: 63px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .search { width: 100%; max-width: none; }
+      .module-grid { gap: 7px; }
+      .module-button { min-height: 62px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="brand"><span class="brand-mark">◈</span> PHANTOM<span class="accent">.</span></div>
+      <h1>Welcome back</h1>
+      <p class="login-subtitle">Sign in to your workspace.</p>
+
+      <form id="loginForm">
+        <label class="field-label" for="username">USERNAME</label>
+        <input class="field mono" id="username" name="username" autocomplete="username" spellcheck="false" required placeholder="Enter username">
+
+        <label class="field-label" for="password">PASSWORD</label>
+        <div class="password-wrap">
+          <input class="field" id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+          <button class="show-password" type="button" id="togglePassword">Show</button>
+        </div>
+
+        <button class="primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        <div class="login-error" id="loginError" role="alert"></div>
+      </form>
+
+      <p class="login-foot">Sample interface · No device is connected to this workspace.</p>
+    </div>
+  </section>
+
+  <section class="app-shell" id="appShell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">◈</span> PHANTOM<span class="accent">.</span></div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav-list" id="navigation" aria-label="Main navigation"></nav>
+      <div class="sidebar-bottom"><strong>PHANTOM</strong><br>Device management workspace</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">◈ PHANTOM</div>
+        <div class="breadcrumb mono">WORKSPACE / OVERVIEW</div>
+        <div class="top-actions">
+          <div class="account-chip"><span class="avatar">EH</span><span>Administrator</span></div>
+          <button class="button-secondary" id="logoutButton" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <div class="page-heading">
+        <div>
+          <h1 id="pageTitle">Overview</h1>
+          <p class="muted">A clear view of your device workspace.</p>
+        </div>
+        <span class="subtle-label"><span class="status-dot"></span> No active connection</span>
+      </div>
+
+      <section class="stats" aria-label="Workspace summary">
+        <article class="stat-card">
+          <div class="stat-top"><span>Connected devices</span><span class="stat-icon">▣</span></div>
+          <strong class="stat-value accent">0</strong>
+          <div class="stat-foot">No active connections</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Registered devices</span><span class="stat-icon">▱</span></div>
+          <strong class="stat-value">0</strong>
+          <div class="stat-foot">Nothing registered</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Pending actions</span><span class="stat-icon">◷</span></div>
+          <strong class="stat-value">0</strong>
+          <div class="stat-foot">All clear</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Data received</span><span class="stat-icon">⌁</span></div>
+          <strong class="stat-value">0 B</strong>
+          <div class="stat-foot">No data received</div>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Device profile</h2>
+            <span>Example profile</span>
+          </div>
+          <div class="device-card">
+            <div class="phone-icon" aria-hidden="true">▯</div>
+            <div class="device-info">
+              <h3>Samsung Galaxy A54 5G</h3>
+              <p class="mono">ANDROID · PROFILE 001</p>
+            </div>
+            <span class="device-state">Not connected</span>
+          </div>
+          <div class="device-specs">
+            <div class="spec"><span>Operating system</span><strong>Android 14</strong></div>
+            <div class="spec"><span>Memory</span><strong>8 GB RAM</strong></div>
+            <div class="spec"><span>Storage</span><strong>128 GB</strong></div>
+            <div class="spec"><span>Battery</span><strong>72%</strong></div>
+          </div>
+          <p class="sample-caption">Illustrative device details. This profile is not linked to a physical phone.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Connection status</h2>
+            <span>Live status</span>
+          </div>
+          <div class="connection-empty">
+            <div class="empty-icon" aria-hidden="true">⌁</div>
+            <h3>No devices connected</h3>
+            <p>Connect a device to see its status and available information here.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="modules-section">
+        <div class="section-heading">
+          <h2>Management tools</h2>
+          <input class="field search" id="moduleSearch" type="search" placeholder="Search tools…" aria-label="Search tools">
+        </div>
+        <div id="moduleArea"></div>
+      </section>
+
+      <section class="panel activity-panel">
+        <div class="panel-heading">
+          <h2>Recent activity</h2>
+          <button class="button-secondary" id="clearActivity" type="button">Clear history</button>
+        </div>
+        <div class="activity-list" id="activityList" aria-live="polite">
+          <div class="activity-row"><time>—</time><span>No recent activity.</span></div>
+        </div>
+      </section>
+
+      <footer class="footer">PHANTOM · DEVICE MANAGEMENT</footer>
+    </main>
+  </section>
+
+  <dialog id="moduleDialog">
+    <div class="dialog-icon">!</div>
+    <h2>No devices connected</h2>
+    <p id="dialogMessage">Connect a device before using this tool.</p>
+    <button class="button-secondary" id="closeDialog" type="button">Close</button>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    // Front-end-only interface. It does not communicate with or access devices.
+    const credentials = { username: "Ehab$$", password: "E123123b" };
+
+    const categories = [
+      { name: "Device", icon: "▯", tools: [
+        "Device overview", "Screen status", "Device notifications", "Installed applications",
+        "Battery information", "Storage information", "System information"
+      ]},
+      { name: "Communication", icon: "▤", tools: [
+        "Messages overview", "Call history", "Contact overview", "Notification history"
+      ]},
+      { name: "Location & network", icon: "⌖", tools: [
+        "Location status", "Network information", "Wi-Fi information", "Sensor overview"
+      ]},
+      { name: "Files & media", icon: "▧", tools: [
+        "File manager", "Gallery overview", "Documents", "Downloads", "Media overview"
+      ]},
+      { name: "Security", icon: "◇", tools: [
+        "Security overview", "Permissions overview", "Account overview", "Screen lock status"
+      ]}
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    let activeCategory = "All tools";
+    let activity = [];
+
+    function addActivity(message) {
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      activity.unshift({ time, message });
+      activity = activity.slice(0, 12);
+      renderActivity();
+    }
+
+    function renderActivity() {
+      const list = $("activityList");
+      list.replaceChildren();
+
+      if (!activity.length) {
+        const row = document.createElement("div");
+        row.className = "activity-row";
+        const time = document.createElement("time");
+        time.textContent = "—";
+        const text = document.createElement("span");
+        text.textContent = "No recent activity.";
+        row.append(time, text);
+        list.append(row);
+        return;
+      }
+
+      activity.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = "activity-row";
+        const time = document.createElement("time");
+        time.textContent = entry.time;
+        const text = document.createElement("span");
+        text.textContent = entry.message;
+        row.append(time, text);
+        list.append(row);
+      });
+    }
+
+    function renderNavigation() {
+      const nav = $("navigation");
+      nav.replaceChildren();
+
+      const items = [{ name: "All tools", icon: "▦" }, ...categories.map(({ name, icon }) => ({ name, icon }))];
+
+      items.forEach((item) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "nav-button" + (item.name === activeCategory ? " active" : "");
+        button.dataset.category = item.name;
+
+        const icon = document.createElement("span");
+        icon.className = "nav-icon";
+        icon.textContent = item.icon;
+
+        const label = document.createElement("span");
+        label.textContent = item.name === "All tools" ? "Overview" : item.name;
+
+        button.append(icon, label);
+        button.addEventListener("click", () => selectCategory(item.name));
+        nav.append(button);
+      });
+    }
+
+    function selectCategory(name) {
+      activeCategory = name;
+      $("pageTitle").textContent = name === "All tools" ? "Overview" : name;
+      $("moduleSearch").value = "";
+      renderNavigation();
+      renderModules();
+    }
+
+    function openTool(name) {
+      $("dialogMessage").textContent = name + " is currently unavailable because no device is connected.";
+      $("moduleDialog").showModal();
+      addActivity(name + " opened · No device connected");
+    }
+
+    function renderModules() {
+      const area = $("moduleArea");
+      area.replaceChildren();
+
+      const query = $("moduleSearch").value.trim().toLowerCase();
+      const visibleCategories = categories.filter((category) =>
+        activeCategory === "All tools" || activeCategory === category.name
+      );
+
+      let total = 0;
+
+      visibleCategories.forEach((category) => {
+        const tools = category.tools.filter((tool) => tool.toLowerCase().includes(query));
+        if (!tools.length) return;
+        total += tools.length;
+
+        const heading = document.createElement("div");
+        heading.className = "module-group";
+        heading.textContent = category.name;
+        area.append(heading);
+
+        const grid = document.createElement("div");
+        grid.className = "module-grid";
+
+        tools.forEach((tool) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "module-button";
+
+          const icon = document.createElement("span");
+          icon.className = "module-icon";
+          icon.textContent = category.icon;
+
+          const copy = document.createElement("span");
+          copy.className = "module-copy";
+
+          const title = document.createElement("strong");
+          title.textContent = tool;
+
+          const subtitle = document.createElement("small");
+          subtitle.textContent = "No device connected";
+
+          copy.append(title, subtitle);
+
+          const arrow = document.createElement("span");
+          arrow.className = "module-arrow";
+          arrow.textContent = "›";
+
+          button.append(icon, copy, arrow);
+          button.addEventListener("click", () => openTool(tool));
+          grid.append(button);
+        });
+
+        area.append(grid);
+      });
+
+      if (!total) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "No tools match your search.";
+        area.append(empty);
+      }
+    }
+
+    $("loginForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const username = $("username").value;
+      const password = $("password").value;
+
+      if (username === credentials.username && password === credentials.password) {
+        $("loginError").textContent = "";
+        $("loginScreen").hidden = true;
+        $("appShell").hidden = false;
+        $("loginForm").reset();
+
+        activity = [];
+        addActivity("Workspace opened");
+        addActivity("No devices connected");
+        selectCategory("All tools");
+      } else {
+        $("loginError").textContent = "The username or password is incorrect.";
+        $("password").value = "";
+        $("password").focus();
+      }
+    });
+
+    $("togglePassword").addEventListener("click", () => {
+      const password = $("password");
+      const showing = password.type === "text";
+      password.type = showing ? "password" : "text";
+      $("togglePassword").textContent = showing ? "Show" : "Hide";
+    });
+
+    $("moduleSearch").addEventListener("input", renderModules);
+    $("closeDialog").addEventListener("click", () => $("moduleDialog").close());
+    $("moduleDialog").addEventListener("click", (event) => {
+      if (event.target === $("moduleDialog")) $("moduleDialog").close();
+    });
+    $("clearActivity").addEventListener("click", () => {
+      activity = [];
+      renderActivity();
+    });
+    $("logoutButton").addEventListener("click", () => {
+      $("appShell").hidden = true;
+      $("loginScreen").hidden = false;
+      $("loginForm").reset();
+      $("loginError").textContent = "";
+      $("username").focus();
+    });
+
+    renderNavigation();
+    renderModules();
+  </script>
+</body>
+</html>
